@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - 'master'
-  pull_request_target:
+  pull_request:
 
 concurrency:
   group: ${{ github.ref_name }}
@@ -19,7 +19,7 @@ jobs:
       packages: write
 
   auto-merge:
-    if: github.actor == 'dependabot[bot]' && github.event_name == 'pull_request_target'
+    if: github.actor == 'dependabot[bot]' && github.event_name == 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
